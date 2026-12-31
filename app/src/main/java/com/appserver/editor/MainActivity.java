@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
         TextView title=text("APP SERVER EDITOR PRO",23);title.setGravity(Gravity.CENTER);title.setTypeface(null,1);root.addView(title);
         TextView sub=text("APK scanner • URL editor • rebuild workspace",13);sub.setGravity(Gravity.CENTER);sub.setTextColor(0xffaab4c5);root.addView(sub);
         addGap(20);root.addView(buttonAction("SELECT APK FILE",v->pick()));
-        status=text("No APK selected");status.setTextColor(0xffaab4c5);root.addView(status);addGap(12);
+        status=text("No APK selected",13);status.setTextColor(0xffaab4c5);root.addView(status);addGap(12);
         root.addView(buttonAction("SCAN SERVER ADDRESSES",v->scan()));addGap(14);
         TextView h=text("DETECTED URLS",17);h.setTypeface(null,1);root.addView(h);
         results=new LinearLayout(this);results.setOrientation(1);root.addView(results);

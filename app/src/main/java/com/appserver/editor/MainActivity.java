@@ -30,15 +30,15 @@ public class MainActivity extends Activity {
         ScrollView scroll=new ScrollView(this);root=new LinearLayout(this);root.setOrientation(1);root.setPadding(22,28,22,28);root.setBackgroundColor(BG);scroll.addView(root);setContentView(scroll);
         TextView title=text("APP SERVER EDITOR PRO",23);title.setGravity(Gravity.CENTER);title.setTypeface(null,1);root.addView(title);
         TextView sub=text("APK scanner • URL editor • rebuild workspace",13);sub.setGravity(Gravity.CENTER);sub.setTextColor(0xffaab4c5);root.addView(sub);
-        addGap(20);root.addView(buttonAction("SELECT APK FILE",v->pick()));
+        addGap(20);buttonAction("SELECT APK FILE",v->pick());
         status=text("No APK selected",13);status.setTextColor(0xffaab4c5);root.addView(status);addGap(12);
-        root.addView(buttonAction("SCAN SERVER ADDRESSES",v->scan()));addGap(14);
+        buttonAction("SCAN SERVER ADDRESSES",v->scan());addGap(14);
         TextView h=text("DETECTED URLS",17);h.setTypeface(null,1);root.addView(h);
         results=new LinearLayout(this);results.setOrientation(1);root.addView(results);
         addGap(18);TextView edit=text("EDIT SELECTED ADDRESS",17);edit.setTypeface(null,1);root.addView(edit);
         oldUrl=new EditText(this);oldUrl.setSingleLine(true);oldUrl.setHint("Original URL (tap a result)");styleEdit(oldUrl);root.addView(oldUrl);
         newUrl=new EditText(this);newUrl.setSingleLine(true);newUrl.setHint("Replacement URL");styleEdit(newUrl);root.addView(newUrl);
-        root.addView(buttonAction("REBUILD MODIFIED APK",v->rebuild()));
+        buttonAction("REBUILD MODIFIED APK",v->rebuild());
         TextView note=text("Note: scanning finds readable URL strings embedded in the APK. Dynamically fetched, encrypted, native or certificate-pinned endpoints may not be discoverable or replaceable. The exported modified APK is unsigned and must be signed with an authorized signing key before installation.",12);note.setTextColor(0xffffc66d);root.addView(note);
     }
     private void addGap(int h){View v=new View(this);root.addView(v,new LinearLayout.LayoutParams(1,h));}
